@@ -1,9 +1,10 @@
-const CACHE_NAME = 'study-buddy-v2';
+const CACHE_NAME = 'study-buddy-v3';
 const ASSETS = [
   './',
   'index.html',
   'WorldReligionTest2R1.html',
   'WorldReligionTest4R1.html',
+  'MacroEconQuiz4R1.html',
   'manifest.json',
   'sw.js'
 ];

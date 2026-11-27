@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Macro Economics Test 4 | Study Buddy</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --panel: #ffffff;
+      --panel-alt: #f7f9fc;
+      --panel-border: #e5ebf5;
+      --text: #1d2433;
+      --muted: #5d677a;
+      --primary: #1f4e79;
+      --primary-strong: #163b61;
+      --primary-soft: #eaf7ee;
+      --secondary: #6c757d;
+      --success: #7fe394;
+      --danger: #9f2733;
+      --danger-soft: #fdeceb;
+      --amber: #9a5b00;
+      --amber-soft: #fff6e0;
+      --shadow: rgba(0,0,0,0.08);
+      --button-text: #ffffff;
+    }
+
+    body.dark-mode {
+      --bg: #121a26;
+      --panel: #1a2434;
+      --panel-alt: #212f40;
+      --panel-border: #2b3d52;
+      --text: #e8edf7;
+      --muted: #a9b7cf;
+      --primary: #7eb8f3;
+      --primary-strong: #9fd0ff;
+      --primary-soft: rgba(126, 184, 243, 0.14);
+      --secondary: #9aa6b2;
+      --success: #7ae39d;
+      --danger: #ff7f8e;
+      --danger-soft: rgba(255, 127, 142, 0.12);
+      --amber: #ffd166;
+      --amber-soft: rgba(255, 209, 102, 0.14);
+      --shadow: rgba(0,0,0,0.3);
+      --button-text: #0b1320;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      max-width: 900px;
+      margin: 0 auto 50px;
+      padding: 20px;
+      line-height: 1.6;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    button, .chip-btn, .option-label {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .top-bar-left, .top-bar-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .theme-toggle, .dev-toggle, .nav-pill-btn {
+      border: 1px solid var(--panel-border);
+      background: var(--panel);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .nav-pill-btn.active {
+      background: var(--primary);
+      color: var(--button-text);
+      border-color: var(--primary);
+    }
+
+    #score-bar {
+      position: sticky;
+      top: 0;
+      background: linear-gradient(135deg, #1d4f87 0%, #123a5e 100%);
+      color: #f8fbff;
+      padding: 16px 18px 18px;
+      border-radius: 0 0 16px 16px;
+      box-shadow: 0 6px 18px rgba(17, 55, 92, 0.25);
+      z-index: 10;
+    }
+
+    .score-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .score-metrics {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: stretch;
+    }
+
+    .metric-box {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+      padding: 9px 12px;
+      min-width: 115px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
+    .metric-label {
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.9;
+    }
+
+    .metric-value {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .reset-btn {
+      background: rgba(255,255,255,0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #results-card .reset-btn {
+      background: var(--primary);
+      color: var(--button-text);
+      border-color: var(--primary);
+    }
+
+    #progress-label {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      opacity: 0.98;
+      font-weight: 700;
+    }
+
+    #progress-container {
+      background: rgba(255,255,255,0.18);
+      border-radius: 999px;
+      height: 14px;
+      overflow: hidden;
+      margin-top: 8px;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+
+    #progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #7eea9a, #baf7c9);
+      transition: width 0.3s ease;
+      border-radius: 999px;
+    }
+
+    /* Filter Bar */
+    #filter-bar {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin: 16px 0 8px;
+      box-shadow: 0 3px 8px var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--panel-border);
+      background: var(--panel-alt);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .chip-btn.active {
+      background: var(--primary);
+      color: var(--button-text);
+      border-color: var(--primary);
+    }
+
+    /* Collapsible Study Sheet & Short-Answer Drawer */
+    #study-drawer {
+      display: none;
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      padding: 20px;
+      margin: 16px 0;
+      box-shadow: 0 8px 20px var(--shadow);
+    }
+
+    #study-drawer.open {
+      display: block;
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid var(--panel-border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .study-section-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .study-mini-card {
+      background: var(--panel-alt);
+      border: 1px solid var(--panel-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.91rem;
+    }
+
+    .study-mini-card h4 {
+      margin: 0 0 6px;
+      color: var(--primary);
+      font-size: 0.98rem;
+    }
+
+    .study-mini-card ul {
+      margin: 4px 0 0 18px;
+      padding: 0;
+    }
+
+    .sa-card {
+      background: var(--panel-alt);
+      border: 1px solid var(--panel-border);
+      border-left: 5px solid var(--amber);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .sa-card summary {
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sa-answer {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--panel-border);
+      font-size: 0.92rem;
+    }
+
+    .priority-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .ch-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--panel-alt);
+      border: 1px solid var(--panel-border);
+      color: var(--muted);
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .celebration-banner {
+      position: fixed;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: none;
+      z-index: 1000;
+      width: min(92vw, 420px);
+      max-width: 420px;
+      padding: 16px 18px 14px;
+      background: linear-gradient(135deg, #f4fff7 0%, #e9f9ee 42%, #dff7e7 100%);
+      border: 1px solid rgba(118, 200, 140, 0.9);
+      color: #1e5a37;
+      border-radius: 18px;
+      font-weight: 800;
+      font-size: 1rem;
+      text-align: center;
+      box-shadow: 0 16px 30px rgba(35, 125, 74, 0.2), 0 0 0 4px rgba(127, 227, 148, 0.15);
+      animation: popIn 0.28s cubic-bezier(.2,.8,.2,1);
+    }
+
+    .confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      overflow: hidden;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -14px;
+      width: 10px;
+      height: 16px;
+      border-radius: 4px;
+      opacity: 0.95;
+      box-shadow: 0 0 10px rgba(255,255,255,0.5);
+      animation: confettiFall 1.8s ease-in forwards;
+    }
+
+    @keyframes popIn {
+      0% { transform: translateX(-50%) scale(0.88); opacity: 0; }
+      60% { transform: translateX(-50%) scale(1.04); opacity: 1; }
+      100% { transform: translateX(-50%) scale(1); opacity: 1; }
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(90vh) rotate(540deg); opacity: 0; }
+    }
+
+    #dev-center-panel {
+      display: none;
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin: 16px 0;
+      box-shadow: 0 8px 18px var(--shadow);
+    }
+
+    #dev-center-panel.open {
+      display: block;
+    }
+
+    .sound-panel h3 {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+    }
+
+    .sound-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .sound-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .sound-field select {
+      width: 100%;
+      border: 1px solid var(--panel-border);
+      background: var(--panel-alt);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.96rem;
+    }
+
+    .sound-preview-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .sound-preview-btn {
+      background: var(--primary);
+      color: var(--button-text);
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .question-card {
+      background: var(--panel);
+      border-left: 10px solid var(--primary);
+      padding: 28px;
+      margin: 22px 0;
+      border-radius: 14px;
+      box-shadow: 0 3px 8px var(--shadow);
+    }
+
+    .question-card h3 {
+      margin-top: 0;
+    }
+
+    .option-label {
+      display: block;
+      padding: 12px 14px;
+      margin: 10px 0;
+      background: var(--panel-alt);
+      border: 2px solid var(--panel-border);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .option-label:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .check-btn {
+      background: var(--primary);
+      color: var(--button-text);
+      border: none;
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    .check-btn:disabled {
+      background: #bfc9d7;
+      cursor: not-allowed;
+    }
+
+    .feedback {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .correct {
+      display: block;
+      background: var(--primary-soft);
+      color: var(--primary-strong);
+      border: 1px solid var(--primary);
+    }
+
+    .wrong {
+      display: block;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger);
+    }
+
+    details {
+      margin-top: 15px;
+      background: var(--panel-alt);
+      color: var(--text);
+      padding: 10px;
+      border-radius: 5px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    .formula {
+      font-family: "Courier New", Courier, monospace;
+      background: #eee;
+      padding: 3px 7px;
+      border-radius: 4px;
+      display: inline-block;
+      margin: 2px 0;
+      font-weight: bold;
+      color: #d63384;
+    }
+
+    #results-card {
+      display: none;
+      background: var(--panel);
+      padding: 40px;
+      text-align: center;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px var(--shadow);
+      margin: 40px 0;
+      border: 2px solid var(--primary);
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 12px; }
+      #score-bar { padding: 12px 12px 14px; }
+      .score-row { align-items: flex-start; }
+      .score-metrics { width: 100%; gap: 8px; }
+      .metric-box { flex: 1 1 28%; min-width: 0; }
+      .reset-btn { width: 100%; }
+      .question-card { padding: 18px 16px; }
+      .chip-btn, .theme-toggle, .dev-toggle, .nav-pill-btn, .check-btn, .option-label {
+        min-height: 44px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="top-bar">
+    <div class="top-bar-left">
+      <button class="nav-pill-btn" type="button" onclick="window.location.href='index.html'">&larr; Back to Courses</button>
+      <button class="nav-pill-btn" id="study-sheet-toggle" type="button" aria-expanded="false">📘 Study Sheet &amp; Short Answer</button>
+    </div>
+    <div class="top-bar-right">
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙 Dark mode</button>
+      <button class="dev-toggle" id="dev-center-toggle" type="button" aria-label="Open developer sound center" aria-expanded="false" title="Developer sound center">⚙️ Dev Center</button>
+    </div>
+  </div>
+
+  <div id="score-bar">
+    <div class="score-row">
+      <div class="score-metrics">
+        <div class="metric-box">
+          <span class="metric-label">Score</span>
+          <span class="metric-value"><span id="current-score">0</span> / <span id="total-q-count">10</span></span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Accuracy</span>
+          <span class="metric-value"><span id="score-percent">0</span>%</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Answered</span>
+          <span class="metric-value"><span id="answered-count">0</span> / <span id="answered-total">10</span></span>
+        </div>
+      </div>
+      <button class="reset-btn" type="button" onclick="resetQuiz()">Retake Quiz</button>
+    </div>
+    <div id="progress-label">Progress — Macro Exam 4 (Ch. 13–15)</div>
+    <div id="progress-container"><div id="progress-fill"></div></div>
+  </div>
+
+  <div id="filter-bar">
+    <div class="chip-group" id="chapter-filters" aria-label="Filter quiz pool by chapter">
+      <button type="button" class="chip-btn active" data-filter="all">All (60)</button>
+      <button type="button" class="chip-btn" data-filter="priority">⭐ Underlined Priorities</button>
+      <button type="button" class="chip-btn" data-filter="13">Ch. 13 (20)</button>
+      <button type="button" class="chip-btn" data-filter="14">Ch. 14 (20)</button>
+      <button type="button" class="chip-btn" data-filter="15">Ch. 15 (20)</button>
+    </div>
+    <div class="chip-group" id="size-filters" aria-label="Select round length">
+      <button type="button" class="chip-btn active" data-size="10">10 Qs</button>
+      <button type="button" class="chip-btn" data-size="20">20 Qs</button>
+      <button type="button" class="chip-btn" data-size="all">All</button>
+    </div>
+  </div>
+
+  <div id="study-drawer">
+    <div class="drawer-header">
+      <div>
+        <h2 style="margin:0;font-size:1.2rem;">Exam 4 Quick Study Sheet &amp; Short-Answer Prep (Ch. 13–15)</h2>
+        <p style="margin:2px 0 0;font-size:0.86rem;color:var(--muted);">Focused on every underlined &amp; flagged point from your handwritten notes + McConnell 2026 slides.</p>
+      </div>
+      <button type="button" class="chip-btn" id="study-drawer-close">Close</button>
+    </div>
+
+    <div class="study-section-grid">
+      <div class="study-mini-card">
+        <h4>Ch. 13: Fiscal Policy, Taxes &amp; Debt</h4>
+        <ul>
+          <li><strong>Deficit vs. Debt:</strong> Deficit = yearly gap (~$2T); Public Debt = cumulative total ($36.2T end 2024 / ~$40T note).</li>
+          <li><strong>Expansionary (recession):</strong> ↑G, ↓T → AD ↑ → budget deficit.</li>
+          <li><strong>Contractionary (demand-pull inflation):</strong> ↓G, ↑T → AD ↓ → budget surplus.</li>
+          <li><strong>Tax Progressivity (Underlined):</strong> <em>Progressive</em> = rate rises with income (income tax); <em>Proportional</em> = flat % (sales tax in notes); <em>Regressive</em> = heavier burden on poor.</li>
+          <li><strong>Securities:</strong> T-bills, T-notes, T-bonds, U.S. savings bonds; Debt-to-GDP = 97% (2024).</li>
+        </ul>
+      </div>
+
+      <div class="study-mini-card">
+        <h4>Ch. 14: Money, Fed &amp; Interest Rates</h4>
+        <ul>
+          <li><strong>Functions of Money:</strong> Medium of exchange, Unit of account, Store of value (+ liquidity).</li>
+          <li><strong>M1 ($18.4T):</strong> Currency (FRNs/token money) + checkable deposits + other liquid deposits. <strong>M2 ($21.4T):</strong> M1 + near-monies (small time deposits + MMMF).</li>
+          <li><strong>Backing:</strong> Acceptability, legal tender, relative scarcity. <span class="formula">$V = 1/P</span>.</li>
+          <li><strong>Fed &amp; FOMC (Underlined):</strong> 12 Fed banks = bankers' banks; <strong>FOMC conducts open market operations</strong>; Fed oversees banks &amp; controls money supply.</li>
+          <li><strong>Balance Sheet:</strong> <span class="formula">Assets = Liabilities + Net Worth</span>.</li>
+          <li><strong>Bonds &amp; Rates (Underlined):</strong> <em>Inversely related</em> (bond price ↓ → interest rate ↑).</li>
+        </ul>
+      </div>
+
+      <div class="study-mini-card">
+        <h4>Ch. 15: Monetary Policy &amp; GDP</h4>
+        <ul>
+          <li><strong>3 Tools:</strong> (1) Open-market operations (buy bonds → MS↑, r↓; sell bonds → MS↓, r↑), (2) Administered rates (IORB 4.40%, ON RRP 4.25%, Discount rate 4.50%), (3) Forward guidance.</li>
+          <li><strong>Dual Mandate:</strong> Full employment (~3.5% neutral) &amp; <strong>2% inflation target</strong>.</li>
+          <li><strong>Monetary Advantages:</strong> Speed &amp; flexibility; isolation from political pressure.</li>
+          <li><strong>2007–09 Crisis (Note p. 5):</strong> ZIRP + Fed bought debt securities at <em>pre-crisis prices</em> to stop panic sales.</li>
+          <li><strong>Complications:</strong> Recognition &amp; operational lags, cyclical asymmetry, liquidity trap; QE/QT cons = larger deficits + inflation danger.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:8px;">High-Probability Short-Answer Prompts (Click to Check Yourself)</h3>
+
+    <details class="sa-card">
+      <summary>1. [Flagged "1 short answer" in Notes] Name and explain the three timing lags of fiscal policy.</summary>
+      <div class="sa-answer">
+        <strong>1) Recognition lag:</strong> Time it takes policymakers to realize a recession or inflation has begun.<br>
+        <strong>2) Administrative lag:</strong> Time it takes Congress and the President to debate, pass, and enact a fiscal bill.<br>
+        <strong>3) Operational lag:</strong> Time between passing the law and when spending/tax changes actually take effect in the economy.
+      </div>
+    </details>
+
+    <details class="sa-card">
+      <summary>2. [Underlined in Notes] What is the Zero Lower Bound (ZLB) problem, and how did the Fed respond with QE vs. QT?</summary>
+      <div class="sa-answer">
+        When the effective federal funds rate falls near <strong>0%</strong> (as in the 2007–09 recession), conventional open-market operations cannot push short-term nominal rates below zero.<br>
+        <strong>Fed response:</strong> <strong>Quantitative Easing (QE)</strong> buys longer-term bonds to push down long-term interest rates (plus Forward Guidance); <strong>Quantitative Tightening (QT)</strong> later sells bonds to raise interest rates. <em>Con/risk:</em> encourages Congress to run larger budget deficits and risks inflation.
+      </div>
+    </details>
+
+    <details class="sa-card">
+      <summary>3. [Underlined "Slide 22"] Trace the cause-effect chain for Expansionary vs. Restrictive monetary policy.</summary>
+      <div class="sa-answer">
+        <strong>Expansionary (Problem: Recession / Unemployment):</strong> Positive forward guidance, lower FFR target, cut IORB/ON RRP, and/or QE &rarr; Money supply rises &rarr; Interest rates fall &rarr; Investment spending increases &rarr; Aggregate demand (AD) increases &rarr; Real GDP rises.<br><br>
+        <strong>Restrictive (Problem: Inflation):</strong> Negative forward guidance, raise FFR target, raise IORB/ON RRP, and/or QT &rarr; Money supply falls &rarr; Interest rates rise &rarr; Investment spending decreases &rarr; Aggregate demand (AD) decreases &rarr; Inflation declines.
+      </div>
+    </details>
+
+    <details class="sa-card">
+      <summary>4. [Underlined in Notes] Distinguish progressive, proportional, and regressive taxes (with examples).</summary>
+      <div class="sa-answer">
+        <strong>Progressive tax:</strong> Average tax rate rises as income rises (e.g., federal personal income tax).<br>
+        <strong>Proportional tax:</strong> Flat percentage rate across incomes (notes example: sales tax / flat tax %; note: in real-world income-share terms sales taxes are often regressive, so know your lecture note phrasing <em>"proportional = flat tax percentage (sales tax)"</em> alongside <em>"regressive = places heavier burden on the poor"</em>).<br>
+        <strong>Regressive tax:</strong> Takes a larger percentage of income from lower-income households than higher-income households.
+      </div>
+    </details>
+  </div>
+
+  <div id="celebration-banner" class="celebration-banner">🎉 Nice work! You finished the round.</div>
+  <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+  <div id="dev-center-panel" class="sound-panel">
+    <h3>Developer Sound Center</h3>
+    <div class="sound-grid">
+      <label class="sound-field">
+        Correct answer
+        <select id="sound-correct-select">
+          <option value="retro">Retro Nintendo</option>
+          <option value="arcade">Arcade Win</option>
+          <option value="cash">Cash Register</option>
+          <option value="coin">Coin Drop</option>
+          <option value="soft">Soft Chime</option>
+          <option value="bell">Big Bell</option>
+        </select>
+      </label>
+      <label class="sound-field">
+        Wrong answer
+        <select id="sound-wrong-select">
+          <option value="retro">Retro Buzz</option>
+          <option value="arcade">Arcade Error</option>
+          <option value="cash">Low Thud</option>
+          <option value="coin">Soft Drop</option>
+          <option value="soft">Short Beep</option>
+          <option value="bell">Alert Tone</option>
+        </select>
+      </label>
+      <label class="sound-field">
+        Finish sound
+        <select id="sound-finish-select">
+          <option value="retro">Retro Clear</option>
+          <option value="arcade">Arcade Victory</option>
+          <option value="cash">Cash Register Finish</option>
+          <option value="coin">Coin Rain</option>
+          <option value="soft">Happy Chime</option>
+          <option value="bell">Big Celebration</option>
+        </select>
+      </label>
+    </div>
+    <div class="sound-preview-row">
+      <button class="sound-preview-btn" type="button" data-sound="correct">Preview Correct</button>
+      <button class="sound-preview-btn" type="button" data-sound="wrong">Preview Wrong</button>
+      <button class="sound-preview-btn" type="button" data-sound="finish">Preview Finish</button>
+    </div>
+  </div>
+
+  <div id="quiz-root"></div>
+
+  <div id="results-card">
+    <h2>Test Complete!</h2>
+    <p id="result-text" style="font-size: 24px; font-weight: bold;"></p>
+    <p id="result-comment"></p>
+    <button class="reset-btn" onclick="resetQuiz()">Try Another Round</button>
+  </div>
+
+  <script>
+    let audioCtx = null;
+    const soundChoices = {
+      correct: 'retro',
+      wrong: 'retro',
+      finish: 'retro'
+    };
+
+    function getAudioContext() {
+      const AudioCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtor) return null;
+      if (!audioCtx) {
+        audioCtx = new AudioCtor();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(frequency, duration, { type = 'sine', volume = 0.06, slideTo = null } = {}) {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      const oscillator = ctx.createOscillator();
+      const gainNode = ctx.createGain();
+      oscillator.type = type;
+      oscillator.frequency.setValueAtTime(frequency, ctx.currentTime);
+
+      if (slideTo) {
+        oscillator.frequency.exponentialRampToValueAtTime(slideTo, ctx.currentTime + duration);
+      }
+
+      gainNode.gain.setValueAtTime(0.0001, ctx.currentTime);
+      gainNode.gain.exponentialRampToValueAtTime(volume, ctx.currentTime + 0.02);
+      gainNode.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+
+      oscillator.connect(gainNode);
+      gainNode.connect(ctx.destination);
+      oscillator.start();
+      oscillator.stop(ctx.currentTime + duration);
+    }
+
+    const soundPresets = {
+      retro: {
+        correct: () => {
+          const notes = [659.25, 783.99, 987.77, 1046.5];
+          notes.forEach((note, index) => {
+            setTimeout(() => playTone(note, 0.09, { type: 'square', volume: 0.04, slideTo: note * 1.06 }), index * 90);
+          });
+        },
+        wrong: () => playTone(210, 0.16, { type: 'sawtooth', volume: 0.05, slideTo: 120 }),
+        finish: () => {
+          const notes = [523.25, 659.25, 783.99, 1046.5, 1046.5, 1174.66, 1318.51];
+          const durations = [0.26, 0.22, 0.22, 0.22, 0.26, 0.34, 0.42];
+          notes.forEach((note, index) => {
+            setTimeout(() => playTone(note, durations[index], { type: 'triangle', volume: 0.06, slideTo: note * 1.08 }), index * 140);
+          });
+        }
+      },
+      arcade: {
+        correct: () => {
+          playTone(660, 0.08, { type: 'square', volume: 0.04, slideTo: 820 });
+          setTimeout(() => playTone(880, 0.09, { type: 'square', volume: 0.04, slideTo: 1040 }), 70);
+          setTimeout(() => playTone(1100, 0.12, { type: 'triangle', volume: 0.03, slideTo: 1260 }), 140);
+        },
+        wrong: () => playTone(240, 0.18, { type: 'square', volume: 0.04, slideTo: 120 }),
+        finish: () => {
+          const notes = [392, 523.25, 659.25, 783.99, 783.99];
+          notes.forEach((note, index) => {
+            const duration = index === notes.length - 1 ? 0.34 : 0.2;
+            setTimeout(() => playTone(note, duration, { type: 'triangle', volume: 0.06, slideTo: note * 1.08 }), index * 150);
+          });
+        }
+      },
+      cash: {
+        correct: () => {
+          playTone(1200, 0.04, { type: 'square', volume: 0.04, slideTo: 1500 });
+          setTimeout(() => playTone(1600, 0.06, { type: 'triangle', volume: 0.03, slideTo: 1800 }), 40);
+          setTimeout(() => playTone(180, 0.12, { type: 'sine', volume: 0.04, slideTo: 90 }), 70);
+        },
+        wrong: () => playTone(170, 0.2, { type: 'sawtooth', volume: 0.04, slideTo: 80 }),
+        finish: () => {
+          const notes = [440, 587.33, 659.25, 880, 880];
+          notes.forEach((note, index) => {
+            const duration = index === notes.length - 1 ? 0.32 : 0.18;
+            setTimeout(() => playTone(note, duration, { type: 'triangle', volume: 0.06, slideTo: note * 1.1 }), index * 160);
+          });
+        }
+      },
+      coin: {
+        correct: () => {
+          playTone(880, 0.05, { type: 'triangle', volume: 0.04, slideTo: 1100 });
+          setTimeout(() => playTone(150, 0.18, { type: 'sine', volume: 0.05, slideTo: 70 }), 45);
+          setTimeout(() => playTone(220, 0.1, { type: 'triangle', volume: 0.04, slideTo: 190 }), 95);
+        },
+        wrong: () => playTone(200, 0.18, { type: 'triangle', volume: 0.04, slideTo: 110 }),
+        finish: () => {
+          const notes = [392, 440, 523.25, 659.25, 783.99, 783.99];
+          notes.forEach((note, index) => {
+            const duration = index === notes.length - 1 ? 0.28 : 0.16;
+            setTimeout(() => playTone(note, duration, { type: 'sine', volume: 0.06, slideTo: note * 1.07 }), index * 120);
+          });
+        }
+      },
+      soft: {
+        correct: () => {
+          playTone(740, 0.12, { type: 'triangle', volume: 0.03, slideTo: 900 });
+          setTimeout(() => playTone(960, 0.1, { type: 'triangle', volume: 0.025, slideTo: 1100 }), 80);
+        },
+        wrong: () => playTone(260, 0.14, { type: 'sine', volume: 0.03, slideTo: 180 }),
+        finish: () => {
+          const notes = [523.25, 659.25, 783.99, 783.99];
+          notes.forEach((note, index) => {
+            const duration = index === notes.length - 1 ? 0.3 : 0.2;
+            setTimeout(() => playTone(note, duration, { type: 'triangle', volume: 0.05, slideTo: note * 1.05 }), index * 150);
+          });
+        }
+      },
+      bell: {
+        correct: () => {
+          playTone(784, 0.18, { type: 'sine', volume: 0.06, slideTo: 980 });
+          setTimeout(() => playTone(1174, 0.16, { type: 'sine', volume: 0.05, slideTo: 1340 }), 90);
+        },
+        wrong: () => playTone(300, 0.22, { type: 'square', volume: 0.05, slideTo: 180 }),
+        finish: () => {
+          const notes = [392, 523.25, 659.25, 783.99, 1046.5, 1046.5];
+          notes.forEach((note, index) => {
+            const duration = index === notes.length - 1 ? 0.36 : 0.2;
+            setTimeout(() => playTone(note, duration, { type: 'triangle', volume: 0.06, slideTo: note * 1.08 }), index * 140);
+          });
+        }
+      }
+    };
+
+    function playSelectedSound(kind) {
+      const presetName = soundChoices[kind];
+      const preset = soundPresets[presetName];
+      if (preset && preset[kind]) {
+        preset[kind]();
+      }
+    }
+
+    function playCorrectSound() { playSelectedSound('correct'); }
+    function playIncorrectSound() { playSelectedSound('wrong'); }
+    function playFinishSound() { playSelectedSound('finish'); }
+
+    const quizData = [
+      {
+        "q": "How does a federal budget deficit differ from the U.S. public debt?",
+        "chapter": 13,
+        "priority": true,
+        "type": "single",
+        "options": [
+          "A deficit is the yearly difference between government revenue and spending, whereas public debt is the cumulative accumulation of all past deficits and surpluses",
+          "A deficit is owed only to foreign countries, whereas public debt is owed only to U.S. banks",
+          "Public debt is measured for one year only, whereas a deficit accumulates over decades",
+          "There is no difference; both terms measure yearly tax receipts"
+        ],
+        "correct": [0],
+        "hint": "Notes: yearly deficit (~$2T) vs. cumulative national debt ($36.2T end of 2024 / ~$40T in lecture)."
+      },
+      {
+        "q": "Fiscal policy consists of changes in government spending and taxes, often initiated on the advice of which group?",
+        "chapter": 13,
+        "priority": true,
+        "type": "single",
+        "options": [
+          "The Federal Open Market Committee (FOMC)",
+          "The Council of Economic Advisers (CEA)",
+          "The 12 Federal Reserve District Presidents",
+          "The International Monetary Fund (IMF)"
+        ],
+        "correct": [1],
+        "hint": "Ch. 13 Slide 3: fiscal policy is advised by the CEA (not the Fed)."
+      },
+      {
+        "q": "Select all three primary macroeconomic goals that fiscal policy is designed to achieve.",
+        "chapter": 13,
+        "priority": true,
+        "type": "multi",
+        "options": [
+          "Achieve full employment",
+          "Control inflation",
+          "Encourage economic growth",
+          "Eliminate all commercial banks",
+          "Set the overnight reverse repo rate"
+        ],
+        "correct": [0, 1, 2],
+        "hint": "Ch. 13 Slide 3 & notes: full employment, control inflation, encourage economic growth."
+      },
+      {
+        "q": "When is expansionary fiscal policy used, what tools does it use, and what budget outcome does it tend to create?",
+        "chapter": 13,
+        "priority": true,
+        "type": "single",
+        "options": [
+          "Used during demand-pull inflation; decreases government spending and raises taxes; creates a budget surplus",
+          "Used during a recession to increase aggregate demand (AD); increases government spending, decreases taxes, or combines both; creates a budget deficit",
+          "Used during a recession; sells government bonds to raise interest rates; creates a budget surplus",
+          "Used only when GDP is at full capacity; freezes all transfer payments"
+        ],
+        "correct": [1],
+        "hint": "Recession -> boost AD via higher G and/or lower T -> creates a budget deficit."
+      },
+      {
+        "q": "To fight demand-pull inflation using contractionary fiscal policy, the government should:",
+        "chapter": 13,
+        "priority": true,
+        "type": "single",
+        "options": [
+          "Decrease government spending, increase taxes, or combine both (creating a budget surplus)",
+          "Increase government spending and cut taxes (creating a budget deficit)",
+          "Buy bonds in the open market to lower interest rates",
+          "Eliminate built-in tax stabilizers"
+        ],
+        "correct": [0],
+        "hint": "Contractionary fiscal policy shrinks AD to cool inflation and produces a budget surplus."
+      },
+      {
+        "q": "In Ch. 13's multiplier illustration, an initial $5 billion increase in government spending produces a full $20 billion increase in aggregate demand. What is the spending multiplier?",
+        "chapter": 13,
+        "priority": false,
+        "type": "single",
+        "options": [
+          "2",
+          "4",
+          "5",
+          "15"
+        ],
+        "correct": [1],
+        "hint": "Full AD change ($20B) divided by initial spending change ($5B) = 4."
+      },
+      {
+        "q": "How do built-in (automatic) stabilizers behave as real GDP rises and falls?",
+        "chapter": 13,
+        "priority": true,
+        "type": "single",
+        "options": [
+          "Taxes vary inversely with GDP, and transfer payments vary directly with GDP",
+          "Both taxes and transfers stay completely fixed regardless of GDP",
+          "Taxes vary directly with GDP, and transfer payments vary inversely with GDP",
+          "Built-in stabilizers require a new act of Congress each month"
+        ],
+        "correct": [2],
+        "hint": "When GDP rises, people earn more and pay more taxes (direct), while fewer people need unemployment transfers (inverse)."
+      },
+      {
+        "q": "Which tax system applies a higher tax rate as income increases (such as the U.S. personal income tax)?",
+        "chapter": 13,
+        "priority": true,
+        "type": "single",
+        "options": [
+          "Progressive tax system",
+          "Proportional tax system",
+          "Regressive tax system",
+          "Lump-sum tariff"
+        ],
+        "correct": [0],
+        "hint": "Underlined in notes: 'Tax progressively - Ex (Income tax)'."
+      },
+      {
+        "q": "In your lecture notes, what is a proportional tax system and what example was given alongside it?",
+        "chapter": 13,
+        "priority": true,
+        "type": "single",
+        "options": [
+          "A rate that rises with wealth; example: corporate capital gains",
+          "A flat tax percentage across taxpayers; lecture notes example: sales tax",
+          "A tax paid only by commercial banks; example: reserve balances",
+          "A tax that takes zero percent from poor households"
+        ],
+        "correct": [1],
+        "hint": "Underlined in Ch. 13 notes: 'proportional = flat tax percentage (sales tax)'."
+      },
+      {
+        "q": "A tax that places a disproportionately heavier burden on lower-income households than on higher-income households is called:",
+        "chapter": 13,
+        "priority": true,
+        "type": "single",
+        "options": [
+          "A progressive tax",
+          "A regressive tax",
+          "A neutral stabilizer",
+          "A cyclically adjusted surplus"
+        ],
+        "correct": [1],
+        "hint": "Notes: 'Regressive tax = a tax that places unfair burden on the poor / affects poor more than rich'."
+      },
+      {
+        "q": "[Flagged Short-Answer Topic] Select ALL THREE timing lags that complicate discretionary fiscal policy.",
+        "chapter": 13,
+        "priority": true,
+        "type": "multi",
+        "options": [
+          "Recognition lag",
+          "Administrative lag",
+          "Operational lag",
+          "Inflationary expectation lag",
+          "Zero lower bound lag"
+        ],
+        "correct": [0, 1, 2],
+        "hint": "Underlined & flagged '1 short answer ->' in notes: Recognition, Administrative, and Operational lags."
+      },
+      {
+        "q": "Congress takes six months to debate and pass a stimulus bill after economists have already confirmed a recession. Which fiscal policy lag does that delay represent?",
+        "chapter": 13,
+        "priority": true,
+        "type": "single",
+        "options": [
+          "Recognition lag",
+          "Administrative lag",
+          "Operational lag",
+          "Crowding-out lag"
+        ],
+        "correct": [1],
+        "hint": "Recognition = spotting the problem; Administrative = passing legislation; Operational = spending actually hitting the economy."
+      },
+      {
+        "q": "Select ALL of the additional problems, criticisms, and complications of fiscal policy listed in Ch. 13 (besides timing lags).",
+        "chapter": 13,
+        "priority": true,
+        "type": "multi",
+        "options": [
+          "Political considerations",
+          "Future policy reversals",
+          "Offsetting state and local finance",
+          "Crowding-out effect",
+          "The Fed's 12 district banks refusing to cash checks"
+        ],
+        "correct": [0, 1, 2, 3],
+        "hint": "Ch. 13 Slide 17 & notes list political considerations, future policy reversals, offsetting state/local finance, and crowding-out."
+      },
+      {
+        "q": "Why do economists use the cyclically adjusted budget rather than the actual budget to evaluate discretionary fiscal policy?",
+        "chapter": 13,
+        "priority": false,
+        "type": "single",
+        "options": [
+          "Because the actual budget only measures military spending",
+          "To remove automatic deficit/surplus swings caused by the business cycle and see whether active policy is expansionary, neutral, or contractionary",
+          "Because the cyclically adjusted budget ignores all taxes",
+          "To convert nominal GDP into M2 money supply"
+        ],
+        "correct": [1],
+        "hint": "A recession automatically lowers tax revenue even with zero policy change; cyclically adjusted budget compares at potential GDP."
+      },
+      {
+        "q": "Which fiscal milestone marked the Pandemic Recession of 2020 in Ch. 13?",
+        "chapter": 13,
+        "priority": false,
+        "type": "single",
+        "options": [
+          "CARES Act and a -14.3% budget deficit (highest ever in peacetime), followed by 8% inflation in 2022",
+          "A 10% budget surplus and zero national debt",
+          "Repeal of all federal income taxes",
+          "The American Recovery and Reinvestment Act of 1981"
+        ],
+        "correct": [0],
+        "hint": "CARES Act (2020), -14.3% peacetime record deficit, and 8% inflation in 2022 (highest since 1981)."
+      },
+      {
+        "q": "Select ALL four U.S. government securities that represent the U.S. public debt.",
+        "chapter": 13,
+        "priority": true,
+        "type": "multi",
+        "options": [
+          "Treasury bills",
+          "Treasury notes",
+          "Treasury bonds",
+          "U.S. savings bonds",
+          "Corporate junk bonds"
+        ],
+        "correct": [0, 1, 2, 3],
+        "hint": "Notes p. 1 & Slide 18: T-bills, T-notes, T-bonds, and U.S. savings bonds."
+      },
+      {
+        "q": "Which statement is true about the U.S. Debt-to-GDP ratio?",
+        "chapter": 13,
+        "priority": true,
+        "type": "single",
+        "options": [
+          "It includes debt owed by one federal agency to another and was 25% in 2024",
+          "It excludes debt owed by one federal agency to another (focusing on debt held by the public) and stood at 97% in 2024",
+          "It fell by 20 percentage points in 2020",
+          "It measures only state and city debts"
+        ],
+        "correct": [1],
+        "hint": "Slide 20: excludes intragovernmental agency debt, spiked ~20 percentage points in 2020, and hit 97% in 2024."
+      },
+      {
+        "q": "In 2024, roughly what percentage of the $36.2 trillion U.S. public debt was held outside the federal government and Federal Reserve (including 24% foreign ownership)?",
+        "chapter": 13,
+        "priority": false,
+        "type": "single",
+        "options": [
+          "14%",
+          "34%",
+          "66%",
+          "97%"
+        ],
+        "correct": [2],
+        "hint": "Slide 19 pie chart: 34% held by federal agencies (20%) + Fed (14%); 66% held outside (24% foreign, 20% U.S. banks, 12% individuals, 10% other)."
+      },
+      {
+        "q": "What is considered the primary economic burden of the U.S. public debt, which equaled 2.9% of GDP and exceeded defense spending in 2024?",
+        "chapter": 13,
+        "priority": false,
+        "type": "single",
+        "options": [
+          "Immediate federal bankruptcy",
+          "Interest charges on the debt (18% of federal revenue and 47% of the 2024 budget deficit)",
+          "Printing physical dollar bills",
+          "Foreign ownership of Treasury bills reaching 100%"
+        ],
+        "correct": [1],
+        "hint": "Slide 23: Interest charges are the primary burden — larger than defense spending."
+      },
+      {
+        "q": "According to Ch. 13, why is federal bankruptcy considered a false concern, and when are Social Security and Medicare trust funds projected to be depleted?",
+        "chapter": 13,
+        "priority": false,
+        "type": "single",
+        "options": [
+          "Refinancing and taxation prevent bankruptcy; Social Security funds depleted by 2035 and Medicare by 2036",
+          "The Fed forbids refinancing; Social Security depleted by 2026 and Medicare by 2028",
+          "Future generations pay zero taxes; neither program faces a shortfall",
+          "Only external debt can be refinanced; both programs expire in 2050"
+        ],
+        "correct": [0],
+        "hint": "Slides 25 & 27: Bankruptcy is avoided via refinancing & taxation; Social Security shortfall = 2035, Medicare = 2036."
+      },
+      {
+        "q": "Select ALL THREE classic functions of money.",
+        "chapter": 14,
+        "priority": true,
+        "type": "multi",
+        "options": [
+          "Medium of exchange",
+          "Unit of account",
+          "Store of value",
+          "Guaranteed inflation shield",
+          "Tax-exempt asset"
+        ],
+        "correct": [0, 1, 2],
+        "hint": "Ch. 14 Slide 3 & notes: Medium of exchange, Unit of account, Store of value (+ advantage of liquidity)."
+      },
+      {
+        "q": "You see a laptop priced at $900 and compare it to a phone priced at $600. Which function of money are you using?",
+        "chapter": 14,
+        "priority": false,
+        "type": "single",
+        "options": [
+          "Medium of exchange",
+          "Unit of account",
+          "Store of value",
+          "Token money"
+        ],
+        "correct": [1],
+        "hint": "Goods valued and compared in dollars = Unit of account."
+      },
+      {
+        "q": "Select ALL components included in the M1 definition of the money supply ($18.4 trillion).",
+        "chapter": 14,
+        "priority": true,
+        "type": "multi",
+        "options": [
+          "Currency (coins, paper money, and Federal Reserve Notes)",
+          "Checkable deposits",
+          "Other liquid deposits",
+          "Small-denominated time deposits (CDs)",
+          "Retail money market mutual funds (MMMF)"
+        ],
+        "correct": [0, 1, 2],
+        "hint": "M1 = Currency + Checkable deposits + Other liquid deposits. Small time deposits and MMMFs are added to get M2."
+      },
+      {
+        "q": "Select ALL types of financial institutions that offer checkable deposits.",
+        "chapter": 14,
+        "priority": true,
+        "type": "multi",
+        "options": [
+          "Commercial banks",
+          "Savings and loan associations",
+          "Mutual savings banks",
+          "Credit unions",
+          "Federal Reserve District Banks to individual households"
+        ],
+        "correct": [0, 1, 2, 3],
+        "hint": "Notes p. 2 & Slide 5: Commercial banks + thrift institutions (S&Ls, mutual savings banks, credit unions)."
+      },
+      {
+        "q": "What does the M2 money supply definition ($21.4 trillion) add onto M1?",
+        "chapter": 14,
+        "priority": true,
+        "type": "single",
+        "options": [
+          "Gold reserves and Treasury bonds",
+          "Near-monies: small-denominated time deposits and retail money market mutual funds (MMMF)",
+          "Only coins and paper bills",
+          "Corporate stocks and real estate"
+        ],
+        "correct": [1],
+        "hint": "Notes p. 2 & Slide 6: M2 = M1 + near-monies (small-denominated time deposits + MMMF)."
+      },
+      {
+        "q": "Why are Federal Reserve Notes and U.S. coins referred to as 'token money'?",
+        "chapter": 14,
+        "priority": false,
+        "type": "single",
+        "options": [
+          "Because they can only be spent at arcades and transit stations",
+          "Because the face value of any piece of currency is unrelated to its intrinsic (material) value",
+          "Because they are backed 100% by physical silver",
+          "Because they automatically gain value during hyperinflation"
+        ],
+        "correct": [1],
+        "hint": "A $100 bill costs cents to print — face value is unrelated to intrinsic value."
+      },
+      {
+        "q": "Select ALL THREE reasons why paper money has value (what 'backs' the money supply).",
+        "chapter": 14,
+        "priority": true,
+        "type": "multi",
+        "options": [
+          "Acceptability",
+          "Legal tender",
+          "Relative scarcity",
+          "Physical gold backing in Fort Knox",
+          "High intrinsic metal value"
+        ],
+        "correct": [0, 1, 2],
+        "hint": "Notes p. 2 & Slide 8: 'Why is money valuable -> Acceptability, Legal tender, Relative scarcity'."
+      },
+      {
+        "q": "Using the purchasing power equation <span class='formula'>$V = 1/P</span>, if the price level index (P) rises from 1.00 to 1.25 (a 25% price increase), what happens to the purchasing power of a dollar ($V)?",
+        "chapter": 14,
+        "priority": true,
+        "type": "single",
+        "options": [
+          "It rises by 25% to $1.25",
+          "It falls to $0.80 (a 20% decline in purchasing power)",
+          "It stays unchanged at $1.00",
+          "It falls to $0.25"
+        ],
+        "correct": [1],
+        "hint": "Compute 1 / 1.25 = 0.80. Prices and the purchasing power of money move inversely."
+      },
+      {
+        "q": "How is the Federal Reserve System structured?",
+        "chapter": 14,
+        "priority": true,
+        "type": "single",
+        "options": [
+          "A single private bank owned by the U.S. Treasury",
+          "The Board of Governors overseeing 12 Federal Reserve Banks that serve as quasi-public central 'bankers' banks' holding reserve balances",
+          "50 state-run central banks regulated by Congress every week",
+          "Three commercial banks headquartered in New York"
+        ],
+        "correct": [1],
+        "hint": "Notes p. 3 & Slide 10: Board of Governors + 12 Federal Reserve Banks (quasi-public, bankers' banks)."
+      },
+      {
+        "q": "[Underlined in Notes] What is the primary role of the Federal Open Market Committee (FOMC)?",
+        "chapter": 14,
+        "priority": true,
+        "type": "single",
+        "options": [
+          "Collects federal income taxes for the Treasury",
+          "Aids the Board of Governors in setting monetary policy and conducts open market operations",
+          "Insures individual savings accounts up to $250,000",
+          "Prints coins at the U.S. Mint"
+        ],
+        "correct": [1],
+        "hint": "Underlined in notes p. 3: '(FOMC) Aids board of Govs in setting policy • conducts open market operations'."
+      },
+      {
+        "q": "[Underlined in Notes] Select ALL of the following that are core functions of the Federal Reserve.",
+        "chapter": 14,
+        "priority": true,
+        "type": "multi",
+        "options": [
+          "Issuing currency and holding/creating reserves",
+          "Supervising/overseeing banks",
+          "Controlling the money supply",
+          "Acting as the federal government's fiscal agent and lending to financial institutions",
+          "Passing federal income tax laws"
+        ],
+        "correct": [0, 1, 2, 3],
+        "hint": "Notes p. 3 underlines 'oversee banks • Control the money supply' alongside issuing currency, reserves, lending, check collection, and fiscal agent."
+      },
+      {
+        "q": "Why did Congress establish the Federal Reserve as an independent agency?",
+        "chapter": 14,
+        "priority": false,
+        "type": "single",
+        "options": [
+          "To prevent banks from ever making loans",
+          "To protect the Fed from political pressures so it can take unpopular actions—like raising interest rates—to stem inflation when needed",
+          "So the President can directly set interest rates before elections",
+          "To eliminate all commercial banks"
+        ],
+        "correct": [1],
+        "hint": "Slide 16: Independence shields the Fed from political pressure when fighting inflation."
+      },
+      {
+        "q": "In a fractional reserve banking system (illustrated historically by the goldsmiths), what are two defining characteristics?",
+        "chapter": 14,
+        "priority": false,
+        "type": "single",
+        "options": [
+          "Banks keep 100% reserves and cannot make loans",
+          "Banks create money through lending, and banks are subject to 'panics' (bank runs)",
+          "Banks only accept cryptocurrencies and never hold cash",
+          "Only the Treasury can create checkable-deposit money"
+        ],
+        "correct": [1],
+        "hint": "Slide 17: Goldsmiths lent out receipts exceeding gold held; banks create money via lending and face panics."
+      },
+      {
+        "q": "How does the creation vs. removal of bank reserve balances by the Fed affect lending and the money supply?",
+        "chapter": 14,
+        "priority": false,
+        "type": "single",
+        "options": [
+          "Creating reserves increases checkable-deposit money as banks make more loans; removing reserves reduces banks' propensity to lend and raises interest rates",
+          "Creating reserves stops banks from lending; removing reserves lowers interest rates",
+          "Reserve balances have zero impact on loans or credit",
+          "Only Treasury deposits affect commercial bank loans"
+        ],
+        "correct": [0],
+        "hint": "Slide 18: Incentives/reserves make credit easier and expand deposits; restrictions/removing reserves shrink loans and raise rates."
+      },
+      {
+        "q": "What is the fundamental balance sheet equation, and if a bank has $6,763 billion in Assets and $6,131 billion in Liabilities, what is its Net Worth?",
+        "chapter": 14,
+        "priority": true,
+        "type": "single",
+        "options": [
+          "Assets = Liabilities - Net Worth; Net Worth = $12,894 billion",
+          "Assets = Liabilities + Net Worth; Net Worth = $632 billion",
+          "Liabilities = Assets + Net Worth; Net Worth = $632 billion",
+          "Assets = Net Worth / Liabilities; Net Worth = $1.10 billion"
+        ],
+        "correct": [1],
+        "hint": "Notes p. 3: Assets = Liabilities + Net worth. $6,763B - $6,131B = $632B."
+      },
+      {
+        "q": "On the Federal Reserve's consolidated balance sheet, which items are Fed ASSETS vs. Fed LIABILITIES?",
+        "chapter": 14,
+        "priority": false,
+        "type": "single",
+        "options": [
+          "Assets: Federal Reserve Notes & commercial bank reserves; Liabilities: Securities & loans to banks",
+          "Assets: Securities & loans to commercial banks; Liabilities: Reserves of commercial banks, Treasury deposits, & Federal Reserve Notes outstanding",
+          "Assets: Consumer checking accounts; Liabilities: Gold coins only",
+          "The Fed has liabilities but zero assets"
+        ],
+        "correct": [1],
+        "hint": "Slides 19–20: Securities & bank loans are Fed assets; bank reserves, Treasury deposits, and Fed Notes are Fed liabilities."
+      },
+      {
+        "q": "How is 'interest' defined in Ch. 14, and what determines the equilibrium interest rate?",
+        "chapter": 14,
+        "priority": true,
+        "type": "single",
+        "options": [
+          "The price paid for the use of money; determined by money supply and money demand",
+          "A government tax on checking accounts; determined solely by Congress",
+          "The profit earned by goldsmiths; fixed forever at 2%",
+          "The intrinsic metal value of coins"
+        ],
+        "correct": [0],
+        "hint": "Notes p. 3 & Slide 21: 'Interest - the price paid for the use of money', set by Sm and Dm."
+      },
+      {
+        "q": "How do the transactions demand for money (Dt) and the asset demand for money (Da) differ?",
+        "chapter": 14,
+        "priority": true,
+        "type": "single",
+        "options": [
+          "Dt is determined by nominal GDP and is independent of the interest rate; Da (store of value) varies inversely with the interest rate",
+          "Dt varies inversely with interest rates; Da depends only on nominal GDP",
+          "Both Dt and Da increase when interest rates rise",
+          "Neither Dt nor Da contributes to total money demand (Dm)"
+        ],
+        "correct": [0],
+        "hint": "Slide 22: Dt is vertical (determined by nominal GDP); Da slopes downward (higher interest raises the opportunity cost of holding cash)."
+      },
+      {
+        "q": "[Underlined in Notes] What is the relationship between bond prices and interest rates, and if a bond paying $50/year drops in price from $1,000 to $800, what happens to its interest rate?",
+        "chapter": 14,
+        "priority": true,
+        "type": "single",
+        "options": [
+          "Directly related; the interest rate falls from 5% to 4%",
+          "Inversely related; the interest rate rises from 5% ($50/$1,000) to 6.25% ($50/$800)",
+          "Unrelated; bond interest rates stay locked at 5%",
+          "Inversely related; the fixed annual coupon doubles to $100"
+        ],
+        "correct": [1],
+        "hint": "Notes p. 3 & Slide 23: 'Interest rates and bond prices are inversely related.' Lower bond price raises the effective interest rate."
+      },
+      {
+        "q": "In Ch. 14's discussion of cryptocurrencies, what tracks digital money ownership, what protects ownership rights, and what may eclipse private cryptocurrencies?",
+        "chapter": 14,
+        "priority": false,
+        "type": "single",
+        "options": [
+          "Treasury notes; check collection; commercial banks",
+          "Blockchain tracks updates; a consensus mechanism protects ownership rights; Central Bank Digital Currencies (CBDCs) may eclipse private cryptocurrencies",
+          "Token money; the Discount rate; thrift institutions",
+          "M2 deposits; the CEA; goldsmith receipts"
+        ],
+        "correct": [1],
+        "hint": "Slide 24: Blockchain, consensus mechanism, and CBDCs."
+      },
+      {
+        "q": "Select ALL THREE of the Federal Reserve's primary monetary policy tools (Ch. 15 Slide 3 & notes).",
+        "chapter": 15,
+        "priority": true,
+        "type": "multi",
+        "options": [
+          "Open-market operations",
+          "Administered rates",
+          "Forward guidance",
+          "Income tax rate brackets",
+          "Tariffs on imports"
+        ],
+        "correct": [0, 1, 2],
+        "hint": "Notes p. 4: 'The Fed tools: 1. Open market operations, 2. Administered rates, 3. Forward Guidance'."
+      },
+      {
+        "q": "When the Fed BUYS bonds in the open market, what happens to the money supply, bond prices, and bond interest rates?",
+        "chapter": 15,
+        "priority": true,
+        "type": "single",
+        "options": [
+          "Money supply decreases, bond prices fall, interest rates rise",
+          "Money supply increases (Fed creates new money to pay), bond demand & bond prices rise, and interest rates decrease",
+          "Money supply increases, bond prices fall, and interest rates rise",
+          "Only Congress can buy bonds"
+        ],
+        "correct": [1],
+        "hint": "Slides 4–7 & notes: Buying bonds pumps money in -> MS↑ -> bond demand/price↑ -> interest rate↓."
+      },
+      {
+        "q": "When the Fed SELLS bonds in the open market, what happens to the money supply, bond prices, and interest rates?",
+        "chapter": 15,
+        "priority": true,
+        "type": "single",
+        "options": [
+          "Money supply decreases (money removed from circulation), bond supply rises & bond prices fall, and interest rates increase",
+          "Money supply increases, bond prices rise, and interest rates fall",
+          "Money supply stays flat while inflation drops immediately",
+          "Bond prices rise and interest rates fall"
+        ],
+        "correct": [0],
+        "hint": "Slides 6–7 & notes: Selling bonds pulls money out -> MS↓ -> bond price↓ -> interest rate↑."
+      },
+      {
+        "q": "Select ALL THREE administered interest rates used by the Federal Reserve (Ch. 15 Slides 8–10).",
+        "chapter": 15,
+        "priority": true,
+        "type": "multi",
+        "options": [
+          "Interest rate on reserve balances (IORB)",
+          "Overnight reverse repo rate (ON RRP)",
+          "Discount rate",
+          "Corporate bond coupon rate",
+          "Mortgage prime APR"
+        ],
+        "correct": [0, 1, 2],
+        "hint": "Notes p. 4: IORB, Overnight reverse repo rate (ON RRP), and Discount rate."
+      },
+      {
+        "q": "What is the Discount Rate (4.50% in Jan 2025), and when is it especially useful?",
+        "chapter": 15,
+        "priority": true,
+        "type": "single",
+        "options": [
+          "Rate paid BY the Fed to non-depository money market funds",
+          "Rate paid TO the Fed by depository financial institutions borrowing reserves against collateral — vital for emergency liquidity during major financial crises",
+          "Rate consumers pay on credit cards",
+          "Rate the Treasury charges foreign governments"
+        ],
+        "correct": [1],
+        "hint": "Slides 9–10 & notes: Rate at which financial institutions borrow from the Fed; useful during major financial crises."
+      },
+      {
+        "q": "How do IORB (4.40%) and ON RRP (4.25%) differ in who receives the interest paid by the Fed?",
+        "chapter": 15,
+        "priority": true,
+        "type": "single",
+        "options": [
+          "IORB is paid to depository institutions (banks & thrifts) on reserve deposits at the Fed; ON RRP is paid to select non-depository firms (like money market funds) on collateralized loans",
+          "IORB is paid to Congress; ON RRP is paid to households",
+          "Both are paid TO the Fed when banks borrow emergency cash",
+          "IORB applies only to cryptocurrencies; ON RRP applies only to savings bonds"
+        ],
+        "correct": [0],
+        "hint": "Slide 10 table: IORB -> depository institutions; ON RRP -> non-depository financial firms (money market funds)."
+      },
+      {
+        "q": "What does 'Forward Guidance' communicate to the public, and why does it matter?",
+        "chapter": 15,
+        "priority": true,
+        "type": "single",
+        "options": [
+          "It communicates how the Fed sees the state of the economy and intends to conduct monetary policy going forward, helping shape financial decisions and affect the money supply",
+          "It sets fixed retail store prices for the next 10 years",
+          "It orders Congress to pass tax cuts",
+          "It replaces the 12 Federal Reserve Banks"
+        ],
+        "correct": [0],
+        "hint": "Notes p. 4 & Slide 11: communicates state of economy + intended future policy -> shapes decisions & money supply."
+      },
+      {
+        "q": "What is the Federal Funds Rate, and how does the 'effective' federal funds rate differ from the Fed's 'target range'?",
+        "chapter": 15,
+        "priority": false,
+        "type": "single",
+        "options": [
+          "It is the Fed's policy rate determined in the federal funds market; the Fed sets a target range while the effective rate is the actual equilibrium interest rate in that market",
+          "It is the interest rate on 30-year Treasury bonds set by Congress",
+          "It is always equal to the Discount Rate",
+          "It is fixed at 2.0% by the Dual Mandate"
+        ],
+        "correct": [0],
+        "hint": "Slide 12: Fed sets a target range; effective FFR is the equilibrium rate in the federal funds market."
+      },
+      {
+        "q": "[Bracketed & Underlined in Notes] What is the 'zero lower bound problem' that appeared during the 2007–09 recession?",
+        "chapter": 15,
+        "priority": true,
+        "type": "single",
+        "options": [
+          "Tax rates fell to 0% and Congress couldn't raise them",
+          "The effective federal funds rate fell toward zero, leaving the Fed appearing out of conventional open-market options to lower short-term rates any further",
+          "Commercial banks refused to accept any deposits",
+          "Inflation hit 0% and stayed permanently at 2%"
+        ],
+        "correct": [1],
+        "hint": "Notes p. 4: 'What is the zero lower bound problem' — effective funds rate fell toward 0%, prompting QE and forward guidance."
+      },
+      {
+        "q": "[Bracketed in Notes] Contrast Quantitative Easing (QE) and Quantitative Tightening (QT).",
+        "chapter": 15,
+        "priority": true,
+        "type": "single",
+        "options": [
+          "QE buys bonds to lower longer-term interest rates; QT sells bonds to raise interest rates",
+          "QE sells bonds to raise short-term interest rates; QT buys bonds to lower interest rates",
+          "QE raises taxes; QT cuts government spending",
+          "QE and QT both refer to changing income tax brackets"
+        ],
+        "correct": [0],
+        "hint": "Notes p. 4 & Slide 13: QE = buy bonds to lower long-term rates; QT = sell bonds to raise interest rates."
+      },
+      {
+        "q": "Select ALL Pros and Cons of unconventional monetary policy (QE & forward guidance) listed in Ch. 15 Slide 14 & your notes.",
+        "chapter": 15,
+        "priority": true,
+        "type": "multi",
+        "options": [
+          "Pro: Appeared effective and Fed learned to influence long-term interest rates",
+          "Con: Congress encouraged to run larger budget deficits",
+          "Con: Danger of inflation",
+          "Con: Eliminated the 12 Federal Reserve Banks"
+        ],
+        "correct": [0, 1, 2],
+        "hint": "Notes p. 4 specifically flagged: 'problem - congress encouraged to run budget deficit', plus inflation danger, and pros (effective + long-term rates)."
+      },
+      {
+        "q": "What are the two objectives in the Federal Reserve's Dual Mandate ordered by Congress?",
+        "chapter": 15,
+        "priority": true,
+        "type": "single",
+        "options": [
+          "Balanced federal budget and zero public debt",
+          "Full employment rate of unemployment (~3.5% neutral benchmark) and a target rate of inflation (2% per year since 2012)",
+          "Zero unemployment and 0% inflation",
+          "Fixed exchange rates and 5% interest rates"
+        ],
+        "correct": [1],
+        "hint": "Slides 15–17 & notes: Full employment (~3.5% neutral) + 2% target inflation rate."
+      },
+      {
+        "q": "Select ALL FOUR reasons why the Fed sets its target inflation rate at 2% per year (rather than 0%).",
+        "chapter": 15,
+        "priority": true,
+        "type": "multi",
+        "options": [
+          "Compensates for upward measurement bias",
+          "Protects savers",
+          "Helps with downward wage flexibility",
+          "Avoids the zero lower bound problem by setting inflationary expectations",
+          "Guarantees Congress runs a budget surplus every year"
+        ],
+        "correct": [0, 1, 2, 3],
+        "hint": "Ch. 15 Slide 17 lists all 4 exact reasons for the 2% inflation target."
+      },
+      {
+        "q": "[Underlined 'Slide 22' in Notes] Trace the full Expansionary Monetary Policy cause-effect chain during unemployment and recession.",
+        "chapter": 15,
+        "priority": true,
+        "type": "single",
+        "options": [
+          "Lower FFR target / cut IORB & ON RRP / positive guidance / QE -> Money supply rises -> Interest rates fall -> Investment increases -> Aggregate demand increases -> Real GDP rises",
+          "Raise FFR target / raise IORB & ON RRP / QT -> Money supply falls -> Interest rates rise -> Investment decreases -> Real GDP rises",
+          "Lower FFR target -> Money supply falls -> Interest rates rise -> Inflation declines",
+          "Cut government spending -> Money supply rises -> Interest rates rise -> AD decreases"
+        ],
+        "correct": [0],
+        "hint": "Notes p. 4: 'Slide 22 ... 1. Lower rates increase money supply / rates fall more invest -> increase agg demand' -> Real GDP rises."
+      },
+      {
+        "q": "[Underlined 'Slide 22' in Notes] Trace the Restrictive Monetary Policy cause-effect chain used to fight inflation.",
+        "chapter": 15,
+        "priority": true,
+        "type": "single",
+        "options": [
+          "Lower FFR target / QE -> Money supply rises -> Interest rates fall -> AD increases -> Inflation declines",
+          "Negative forward guidance, higher FFR target, raise IORB & ON RRP, and/or QT -> Money supply falls -> Interest rates rise -> Investment decreases -> Aggregate demand decreases -> Inflation declines",
+          "Cut taxes -> Money supply falls -> Investment increases -> Inflation declines",
+          "Buy bonds -> Money supply falls -> Interest rates fall -> AD falls"
+        ],
+        "correct": [1],
+        "hint": "Slide 22 right column: Problem = inflation -> MS falls -> r rises -> I decreases -> AD decreases -> Inflation declines."
+      },
+      {
+        "q": "If actual unemployment begins rising well above the Fed's 3.5% neutral benchmark during a slowdown, which monetary policy is needed?",
+        "chapter": 15,
+        "priority": true,
+        "type": "single",
+        "options": [
+          "Expansionary monetary policy",
+          "Restrictive monetary policy",
+          "Neutral monetary policy",
+          "Contractionary fiscal policy"
+        ],
+        "correct": [0],
+        "hint": "Slide 16: unemployment rises -> expansionary; unemployment falls too low -> restrictive; near 3.5% -> neutral."
+      },
+      {
+        "q": "Select ALL advantages of monetary policy over fiscal policy noted in Ch. 15 Slide 23 & your notes.",
+        "chapter": 15,
+        "priority": true,
+        "type": "multi",
+        "options": [
+          "Speed and flexibility",
+          "Isolation from political pressure",
+          "More subtle than fiscal policy",
+          "Zero recognition lag and zero operational lag"
+        ],
+        "correct": [0, 1, 2],
+        "hint": "Notes p. 4 & Slide 23: Speed & flexibility, isolation from political pressure, and more subtle than fiscal policy."
+      },
+      {
+        "q": "[Notes p. 5] How did the Fed respond during the 2007–09 Mortgage Default Crisis to prevent financial firms from selling assets at 'panic prices'?",
+        "chapter": 15,
+        "priority": true,
+        "type": "single",
+        "options": [
+          "Raised interest rates 11 times and sold all securities",
+          "Kept short-term rates near zero under ZIRP and purchased debt securities at pre-crisis prices",
+          "Raised the Discount rate to 15% and eliminated deposit insurance",
+          "Allowed commercial banks to fail without liquidity"
+        ],
+        "correct": [1],
+        "hint": "Notes p. 5: 'The Mortgage Default Crisis, paid at pre crisis prices' + Slide 24 (ZIRP)."
+      },
+      {
+        "q": "How did the Fed respond to Post-COVID inflation (which hit 8% in 2022 as stimulus raised AD and supply disruptions lowered AS), and what changed in Sept 2024?",
+        "chapter": 15,
+        "priority": false,
+        "type": "single",
+        "options": [
+          "Cut interest rates 11 times in 2022–23, then raised rates in Sept 2024",
+          "Raised the federal funds target range 11 times in 2022–23 until inflation fell to 2.6%, then began lowering the target range as unemployment rose in Sept 2024",
+          "Used zero-interest rate policy throughout 2022–23",
+          "Abolished the FOMC in 2022"
+        ],
+        "correct": [1],
+        "hint": "Slide 27: 11 rate hikes in 2022–23 brought inflation down to 2.6%; unemployment rising in Sept 2024 led to rate cuts."
+      },
+      {
+        "q": "Select ALL limitations and complications facing U.S. monetary policy (Slide 28), plus factors behind 'A New Inflationary Era?' (Slide 29).",
+        "chapter": 15,
+        "priority": false,
+        "type": "multi",
+        "options": [
+          "Recognition and operational lags",
+          "Cyclical asymmetry and the liquidity trap (Fed is not omnipotent; may need fiscal policy)",
+          "Shrinking U.S. labor force pushing AS left, global supply-chain reversal, and rising energy costs",
+          "Administrative lag of passing bills through Congress"
+        ],
+        "correct": [0, 1, 2],
+        "hint": "Slides 28–29: Monetary policy has recognition/operational lags (NOT legislative administrative lag), cyclical asymmetry, liquidity trap, and supply-side cost pressures."
+      }
+    ];
+
+    let activeChapterFilter = 'all';
+    let activeRoundSize = '10';
+    let selectedQuestions = [];
+    let score = 0;
+    let answered = 0;
+
+    function shuffleQuestions(items) {
+      const copy = [...items];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getFilteredPool() {
+      if (activeChapterFilter === 'all') return quizData;
+      if (activeChapterFilter === 'priority') return quizData.filter(q => q.priority);
+      const ch = Number(activeChapterFilter);
+      return quizData.filter(q => q.chapter === ch);
+    }
+
+    function launchConfetti() {
+      const confettiLayer = document.getElementById('confetti-layer');
+      confettiLayer.innerHTML = '';
+      const colors = ['#f9d870', '#7fe394', '#7eb8f3', '#ff8fb1', '#ffd166', '#7cd1ff'];
+
+      for (let i = 0; i < 40; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDelay = `${(Math.random() * 0.2).toFixed(2)}s`;
+        confettiLayer.appendChild(piece);
+      }
+
+      setTimeout(() => {
+        confettiLayer.innerHTML = '';
+      }, 1800);
+    }
+
+    function updateScoreDisplay() {
+      const totalQuestions = selectedQuestions.length || 10;
+      const accuracy = answered ? Math.round((score / answered) * 100) : 0;
+      document.getElementById('current-score').textContent = score;
+      document.getElementById('total-q-count').textContent = totalQuestions;
+      document.getElementById('answered-count').textContent = answered;
+      document.getElementById('answered-total').textContent = totalQuestions;
+      document.getElementById('score-percent').textContent = accuracy;
+      document.getElementById('progress-fill').style.width = `${(answered / totalQuestions) * 100}%`;
+
+      const celebration = document.getElementById('celebration-banner');
+      if (answered === totalQuestions && totalQuestions > 0) {
+        const allDone = score >= Math.ceil(totalQuestions * 0.7);
+        celebration.style.display = allDone ? 'block' : 'none';
+        if (allDone) {
+          celebration.textContent = `🎉 Nice work! You scored ${score}/${totalQuestions}.`;
+          launchConfetti();
+          playFinishSound();
+        }
+      } else {
+        celebration.style.display = 'none';
+      }
+    }
+
+    function renderQuiz() {
+      const root = document.getElementById('quiz-root');
+      root.innerHTML = '';
+      document.getElementById('celebration-banner').style.display = 'none';
+      document.getElementById('confetti-layer').innerHTML = '';
+
+      const pool = getFilteredPool();
+      const shuffled = shuffleQuestions(pool);
+      const count = activeRoundSize === 'all' ? shuffled.length : Math.min(Number(activeRoundSize), shuffled.length);
+      selectedQuestions = shuffled.slice(0, count);
+      score = 0;
+      answered = 0;
+      updateScoreDisplay();
+
+      selectedQuestions.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        const tags = `<span class="ch-tag">Ch. ${item.chapter}</span>` + (item.priority ? `<span class="priority-tag">⭐ Underlined Priority</span>` : '');
+        let html = `<h3>Question ${idx + 1}${tags}</h3><p>${item.q}</p>`;
+
+        item.options.forEach((opt, optIndex) => {
+          html += `
+            <label class="option-label">
+              <input type="${item.type === 'multi' ? 'checkbox' : 'radio'}" name="q${idx}" value="${optIndex}">
+              ${opt}
+            </label>
+          `;
+        });
+
+        html += `<button class="check-btn" id="check-btn-${idx}" onclick="checkAnswer(${idx})">Check Answer</button>`;
+        html += `<div id="fb-${idx}" class="feedback"></div>`;
+        if (item.hint) {
+          html += `<details><summary>Hint</summary><p>${item.hint}</p></details>`;
+        }
+
+        card.innerHTML = html;
+        root.appendChild(card);
+      });
+
+      document.getElementById('results-card').style.display = 'none';
+    }
+
+    function checkAnswer(idx) {
+      const item = selectedQuestions[idx];
+      const selected = Array.from(document.querySelectorAll(`input[name="q${idx}"]:checked`)).map((el) => Number(el.value));
+      if (!selected.length) {
+        alert('Please choose an answer before checking.');
+        return;
+      }
+
+      const isCorrect = selected.length === item.correct.length && selected.every((value) => item.correct.includes(value));
+      const fb = document.getElementById(`fb-${idx}`);
+      fb.className = isCorrect ? 'feedback correct' : 'feedback wrong';
+      fb.textContent = isCorrect
+        ? '✅ Correct!'
+        : `❌ Incorrect. Correct answer: ${item.correct.map((i) => item.options[i]).join(' & ')}`;
+
+      document.querySelectorAll(`input[name="q${idx}"]`).forEach((el) => el.disabled = true);
+      const button = document.getElementById(`check-btn-${idx}`);
+      if (button) button.disabled = true;
+
+      if (isCorrect) {
+        score += 1;
+      }
+      answered += 1;
+      updateScoreDisplay();
+
+      if (isCorrect) {
+        playCorrectSound();
+      } else {
+        playIncorrectSound();
+      }
+
+      if (answered === selectedQuestions.length) {
+        const percentage = Math.round((score / selectedQuestions.length) * 100);
+        const resultText = document.getElementById('result-text');
+        const resultComment = document.getElementById('result-comment');
+        const resultsCard = document.getElementById('results-card');
+        resultsCard.style.display = 'block';
+        resultText.textContent = `Final Score: ${score} / ${selectedQuestions.length} (${percentage}%)`;
+        resultComment.textContent = percentage >= 70
+          ? 'Great work! You are locking in Exam 4 concepts.'
+          : 'Good start—open the Study Sheet or review missed items and run another round.';
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+      }
+    }
+
+    function toggleTheme() {
+      const body = document.body;
+      const darkMode = body.classList.toggle('dark-mode');
+      document.querySelector('.theme-toggle').textContent = darkMode ? '☀️ Light mode' : '🌙 Dark mode';
+      try {
+        localStorage.setItem('theme', darkMode ? 'dark' : 'light');
+      } catch (e) {}
+    }
+
+    function resetQuiz() {
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('chapter-filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-filter]');
+      if (!btn) return;
+      activeChapterFilter = btn.getAttribute('data-filter');
+      document.querySelectorAll('#chapter-filters .chip-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderQuiz();
+    });
+
+    document.getElementById('size-filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-size]');
+      if (!btn) return;
+      activeRoundSize = btn.getAttribute('data-size');
+      document.querySelectorAll('#size-filters .chip-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderQuiz();
+    });
+
+    const studyToggle = document.getElementById('study-sheet-toggle');
+    const studyDrawer = document.getElementById('study-drawer');
+    const studyClose = document.getElementById('study-drawer-close');
+
+    studyToggle.addEventListener('click', () => {
+      const isOpen = studyDrawer.classList.toggle('open');
+      studyToggle.classList.toggle('active', isOpen);
+      studyToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    studyClose.addEventListener('click', () => {
+      studyDrawer.classList.remove('open');
+      studyToggle.classList.remove('active');
+      studyToggle.setAttribute('aria-expanded', 'false');
+    });
+
+    const soundSelects = {
+      correct: document.getElementById('sound-correct-select'),
+      wrong: document.getElementById('sound-wrong-select'),
+      finish: document.getElementById('sound-finish-select')
+    };
+
+    Object.entries(soundSelects).forEach(([kind, selectEl]) => {
+      selectEl.addEventListener('change', (event) => {
+        soundChoices[kind] = event.target.value;
+      });
+    });
+
+    document.querySelectorAll('.sound-preview-btn').forEach((button) => {
+      button.addEventListener('click', () => {
+        playSelectedSound(button.dataset.sound);
+      });
+    });
+
+    const devCenterToggle = document.getElementById('dev-center-toggle');
+    const devCenterPanel = document.getElementById('dev-center-panel');
+
+    devCenterToggle.addEventListener('click', () => {
+      const isOpen = devCenterPanel.classList.toggle('open');
+      devCenterToggle.setAttribute('aria-expanded', String(isOpen));
+      devCenterToggle.title = isOpen ? 'Close developer sound center' : 'Open developer sound center';
+    });
+
+    window.addEventListener('load', () => {
+      try {
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+          document.body.classList.add('dark-mode');
+          document.querySelector('.theme-toggle').textContent = '☀️ Light mode';
+        }
+      } catch (e) {}
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>
